@@ -2,7 +2,6 @@ from django.urls import path, re_path, include
 from . import views
 from .views import AllBorrowedBooksListView
 
-
 urlpatterns = [
     path('', views.index, name='index'),
     path('books/', views.BookListView.as_view(), name='books'),
@@ -28,6 +27,7 @@ urlpatterns += [
     re_path(r'^author/create/$', views.AuthorCreate.as_view(), name='author_create'), # Возможно, дублируется, см. выше
     re_path(r'^author/(?P<pk>\d+)/update/$', views.AuthorUpdate.as_view(), name='author_update'),
     re_path(r'^author/(?P<pk>\d+)/delete/$', views.AuthorDelete.as_view(), name='author_delete'),
+    re_path(r'^allborrowed/$', views.AllBorrowedBooksListView.as_view(), name='all-borrowed'),
 ]
 
 urlpatterns += [

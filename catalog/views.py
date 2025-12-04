@@ -9,7 +9,6 @@ from django.urls import reverse_lazy
 from .models import Book
 
 
-
 def index(request):
     """
     Функция отображения для домашней страницы сайта.
@@ -169,3 +168,16 @@ def create_author(request):
         form = AuthorForm()
 
     return render(request, 'catalog/author_form.html', {'form': form})
+
+class AllBorrowedBooksListView(PermissionRequiredMixin, generic.ListView):
+    """
+    Список всех выданных книг. Доступен только библиотекарям
+    с разрешением can_mark_returned.
+    """
+    model = BookInstance
+    permission_required = 'catalog.can_mark_returned'
+    template_name = 'catalog/all_borrowed_books.html'
+    paginate_by = 10
+
+    def get_queryset(self):
+        return BookInstance.objects.filter(status__exact='o').order_by('due_back')
